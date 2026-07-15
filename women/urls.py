@@ -1,9 +1,17 @@
-from django.urls import path, include
+from django.urls import path, include, register_converter
 from . import views
+from .converters import EvenIntConverter, HexConverter, IntegerConverter
+
+register_converter(EvenIntConverter, 'even')
+register_converter(HexConverter, 'from_hex')
+register_converter(IntegerConverter, "from_integer")
 
 urlpatterns = [
     path('', views.index),
-    path('cats/', views.categories),
+    path('cats/<str:cat_id>/', views.categories), # http://127.0.0.1:8000/women/cats/ef-wefwe-E-FEL_FL2fi/
     path('about/', views.about),
     path('contact/', views.contact),
+    path('<even:num>/', views.even_num),
+    path('<from_hex:value_16>/', views.hex_to_int),
+    path('<from_integer:value_int>/', views.integer_to_hex),
 ]
