@@ -7,8 +7,8 @@ register_converter(HexConverter, 'from_hex')
 register_converter(IntegerConverter, "from_integer")
 
 urlpatterns = [
-    path('', views.index),
-    path('cats/<str:cat_id>/', views.categories), # http://127.0.0.1:8000/women/cats/ef-wefwe-E-FEL_FL2fi/
+    path('', views.index, name='home'),
+    path('cats/<int:cat_id>/', views.categories), # http://127.0.0.1:8000/women/cats/ef-wefwe-E-FEL_FL2fi/
     path('about/', views.about),
     path('contact/', views.contact),
     path('<even:num>/', views.even_num),

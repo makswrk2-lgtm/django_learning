@@ -1,10 +1,12 @@
 from django.http import HttpResponse, HttpResponseNotFound, Http404
-
+from django.shortcuts import redirect
 
 def index(request):
     return HttpResponse("women app page.")
 
 def categories(request, cat_id):
+    if cat_id == 1:
+        return redirect('home')
     return HttpResponse(f"<h1>Categories titles</h1><p>Slug = {cat_id}</p>")
 
 def about(request):
