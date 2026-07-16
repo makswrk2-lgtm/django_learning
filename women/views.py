@@ -1,4 +1,6 @@
 from django.http import HttpResponse, HttpResponseNotFound, Http404
+from django.shortcuts import redirect
+from django.urls import reverse
 
 
 def index(request):
