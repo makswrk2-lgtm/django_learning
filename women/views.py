@@ -8,7 +8,6 @@ data_db = [
     {"name": "Yarema", "age": 19, "is_published": False},
     {"name": "Vitalik", "age": 23, "is_published": True},
 ]
->>>>>>> learning-process
 
 posts = [
     {"id": 1, "title": "Python"},
