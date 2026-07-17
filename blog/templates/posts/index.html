@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Posts</title>
+</head>
+<body>
+<lu>
+  {% for post in data %}
+    <li>
+      <h1>{{ post.title }}</h1>
+      <p>Author: {{ post.author|capfirst }}   Date: {{post.date}}</p>
+      {% if post.views > 100 %}
+        <p>Popular</p>
+      {% endif %}
+    </li>
+    {% if forloop.first %}
+      <p>Most recent</p>
+    {% endif %}
+    {% if not forloop.last %}
+      <hr>
+    {% endif %}
+  {% endfor %}
+</lu>
+</body>
+</html>

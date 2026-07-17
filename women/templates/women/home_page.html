@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Home</title>
+</head>
+<body>
+<h1>Women Home Page</h1>
+<p>by a template</p>
+
+<ul>
+    {% for menu_item in menu %}
+        <li><a href="{% url menu_item.url_name %}">{{ menu_item.title }}</a></li>
+    {% endfor %}
+</ul>
+</body>
+</html>

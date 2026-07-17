@@ -1,8 +1,34 @@
 from django.http import HttpResponse, HttpResponseNotFound, Http404
-from django.shortcuts import redirect
+from django.shortcuts import redirect, render
+from django.urls import reverse
+from django.template.loader import render_to_string
 
+data_db = [
+    {"name": "Maks", "age": 17, "is_published": True},
+    {"name": "Yarema", "age": 19, "is_published": False},
+    {"name": "Vitalik", "age": 23, "is_published": True},
+]
+>>>>>>> learning-process
+
+posts = [
+    {"id": 1, "title": "Python"},
+    {"id": 2, "title": "Django"},
+    {"id": 3, "title": "PostgreSQL"},
+]
+
+menu = [
+    {"title": "Головна", "url_name": "home"},
+    {"title": "Про нас", "url_name": "about"},
+    {"title": "Контакти", "url_name": "contacts"},
+]
+
+data = {
+    "data_db": data_db,
+    "posts": posts,
+    "menu": menu
+}
 def index(request):
-    return HttpResponse("women app page.")
+    return render(request, "women/home_page.html", data)
 
 def categories(request, cat_id):
     if cat_id == 1:
