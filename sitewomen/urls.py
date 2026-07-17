@@ -8,5 +8,6 @@ urlpatterns = [
     path('admin/', admin.site.urls),
     path('women/', include('women.urls')),
     path('blog/', include("blog.urls")),
+    path('', include("news.urls"))
 ]
 

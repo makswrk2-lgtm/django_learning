@@ -23,7 +23,7 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 SECRET_KEY = 'django-insecure-!48z8j%0+716ngb#$k1!gjx3lz@w-^5v-7rltt01^db*$$46-*'
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = False
+DEBUG = True
 
 ALLOWED_HOSTS = ['127.0.0.1']
 
@@ -39,6 +39,7 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
     'women.apps.WomenConfig',
     'blog.apps.BlogConfig',
+    "news.apps.NewsConfig",
 ]
 
 MIDDLEWARE = [
