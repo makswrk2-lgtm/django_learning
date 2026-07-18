@@ -35,7 +35,7 @@ def categories(request, cat_id):
     return HttpResponse(f"<h1>Categories titles</h1><p>Slug = {cat_id}</p>")
 
 def about(request):
-    return HttpResponse("About page")
+    return render(request, "women/about.html")
 
 def contact(request):
     return HttpResponse("Contact page")
