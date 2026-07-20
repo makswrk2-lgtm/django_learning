@@ -16,9 +16,9 @@ posts = [
 ]
 
 menu = [
-    {"title": "Головна", "url_name": "home"},
-    {"title": "Про нас", "url_name": "about"},
-    {"title": "Контакти", "url_name": "contacts"},
+    {"title": "Home page", "url_name": "home"},
+    {"title": "About us", "url_name": "about"},
+    {"title": "Contacts", "url_name": "contacts"},
 ]
 
 data = {
@@ -26,6 +26,13 @@ data = {
     "posts": posts,
     "menu": menu
 }
+
+cats_db = [
+    {"id": 1, "name": "Maks"},
+    {"id": 2, "name": "Yarema"},
+    {"id": 3, "name": "Vitalik"},
+]
+
 def index(request):
     return render(request, "women/home_page.html", data)
 
@@ -53,3 +60,6 @@ def integer_to_hex(request, value_int):
 
 def page_not_found(request, exception):
     return HttpResponseNotFound("<h1>Page not found</h1>")
+
+def show_cat(request, cat_id):
+    return index(request)
