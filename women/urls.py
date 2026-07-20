@@ -14,4 +14,5 @@ urlpatterns = [
     path('<even:num>/', views.even_num),
     path('<from_hex:value_16>/', views.hex_to_int),
     path('<from_integer:value_int>/', views.integer_to_hex),
+    path('categories/<int:cat_id>/', views.show_cat, name='show_cat'),
 ]
